@@ -1,0 +1,587 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Exclude saved claude.ai assets from Tailwind's source scanning. */
+@source not "../../claude-static/**";
+@source not "../../upload/**";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ============================================================================
+   Claude (Anthropic) design tokens — extracted directly from the official
+   claude.ai CSS bundle (c6a992d55-YxAgqGyG.css) + woff2 font files.
+   Light theme only (Claude's default). All values are 1:1 with claude.ai.
+   ============================================================================ */
+
+/* ===== Anthropic fonts — served from /public/fonts/ ===== */
+@font-face {
+  font-family: "Anthropic Sans";
+  src: url("/fonts/AnthropicSans.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  font-feature-settings: "dlig" 0;
+}
+@font-face {
+  font-family: "Anthropic Serif";
+  src: url("/fonts/AnthropicSerif.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Anthropicons-Variable";
+  src: url("/fonts/Anthropicons.woff2") format("woff2-variations");
+  font-weight: 400 700;
+  font-display: block;
+}
+
+:root {
+  /* ===== Brand clay — exact Claude brand color ===== */
+  --cds-clay: #d97757;
+  --cds-clay-emphasized: #c6613f;
+  --cds-hsl-clay: 14.7692 63.1068% 59.6078%;
+  --cds-hsl-clay-emphasized: 15.1111 54.2169% 51.1765%;
+
+  /* Backwards-compat aliases used throughout our app */
+  --claude-clay: #d97757;
+  --claude-clay-hover: #c6613f;
+  --claude-clay-pressed: #b55738;
+  --claude-clay-soft: rgba(217, 119, 87, 0.08);
+  --claude-clay-10: rgba(217, 119, 87, 0.10);
+  --claude-clay-20: rgba(217, 119, 87, 0.20);
+
+  /* ===== Neutral grayscale — exact Claude cds-gray scale ===== */
+  --cds-gray-0: #ffffff;
+  --cds-gray-10: #fcfcfb;
+  --cds-gray-20: #f9f9f7;
+  --cds-gray-30: #f6f6f4;
+  --cds-gray-40: #f3f3f0;
+  --cds-gray-50: #f0efec;
+  --cds-gray-60: #edece8;
+  --cds-gray-100: #e1e0d9;
+  --cds-gray-150: #d2d1c7;
+  --cds-gray-200: #c3c2b7;
+  --cds-gray-250: #b4b3a8;
+  --cds-gray-300: #a5a49a;
+  --cds-gray-350: #97958d;
+  --cds-gray-400: #898781;
+  --cds-gray-450: #7b7974;
+  --cds-gray-500: #6d6b67;
+  --cds-gray-550: #5f5e5a;
+  --cds-gray-600: #52514e;
+  --cds-gray-650: #454442;
+  --cds-gray-700: #383835;
+  --cds-gray-800: #262626;
+  --cds-gray-900: #1a1a1a;
+
+  /* ===== Surfaces (mapped from cds-gray + Claude's df-bg-page) ===== */
+  --claude-bg-page: #f5f4ef;        /* hsl(49 26.8% 92%) — from manifest */
+  --claude-bg-surface: #faf9f5;     /* sidebar / card surface */
+  --claude-bg-surface-2: #ffffff;   /* elevated (composer, dropdown) */
+  --claude-bg-hover: #f0eee8;       /* hover state for list items */
+  --claude-bg-active: #e6e4dd;      /* pressed / selected */
+  --claude-bg-overlay: rgba(31, 30, 28, 0.4);
+
+  /* ===== Text — derived from cds-gray ===== */
+  --claude-text-primary: #1f1e1c;   /* cds-gray-900-ish */
+  --claude-text-secondary: #6b6a66; /* cds-gray-500 */
+  --claude-text-tertiary: #a3a19b;  /* cds-gray-300 */
+  --claude-text-inverse: #ffffff;
+
+  /* ===== Borders ===== */
+  --claude-border: #e6e4dd;
+  --claude-border-strong: #d6d4cc;
+  --claude-border-focus: #c86844;
+  --panel-hairline: rgba(0, 0, 0, 0.06);
+
+  /* ===== Fonts — exact stack from claude.ai ===== */
+  --font-anthropic-sans: "Anthropic Sans", system-ui, "Segoe UI", Roboto,
+                         Helvetica, Arial, sans-serif;
+  --font-anthropic-serif: "Anthropic Serif", Georgia, "Times New Roman", Times,
+                          "Apple SD Gothic Neo", "Malgun Gothic",
+                          "Noto Sans CJK KR", "PingFang SC", "Microsoft YaHei",
+                          "Noto Sans CJK SC", serif;
+  --font-anthropic-mono: "Anthropic Mono", ui-monospace, SFMono-Regular, Menlo,
+                         Monaco, Consolas, monospace;
+
+  --claude-font-sans: var(--font-anthropic-sans);
+  --claude-font-serif: var(--font-anthropic-serif);
+  --claude-font-mono: var(--font-anthropic-mono);
+  --claude-font-icons: "Anthropicons-Variable";
+
+  /* ===== Radius (from claude.ai --cds-radius) ===== */
+  --claude-radius-xs: 5px;
+  --claude-radius-sm: 6px;
+  --claude-radius-md: 10px;
+  --claude-radius-lg: 14px;
+  --claude-radius-xl: 20px;
+  --claude-radius-2xl: 28px;
+  --claude-radius-full: 9999px;
+  --cds-radius: 10px;
+
+  /* ===== Shadows — exact from claude.ai ===== */
+  --shadow-sm: 0 1px 3px 0 #0000001a, 0 1px 2px -1px #0000001a;
+  --shadow-md: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;
+  --shadow-lg: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+  --df-shadow-card: inset 0 0 0 0 transparent, 0 0 0 1px var(--panel-hairline),
+                    0 4px 24px color-mix(in oklab, #1a1a1a 4%, transparent);
+
+  --claude-shadow-xs: 0 1px 2px rgba(31, 30, 28, 0.04);
+  --claude-shadow-sm: var(--shadow-sm);
+  --claude-shadow-md: var(--shadow-md);
+  --claude-shadow-lg: var(--shadow-lg);
+  --claude-shadow-xl: 0 20px 48px -12px rgba(31, 30, 28, 0.18),
+                      0 8px 16px -4px rgba(31, 30, 28, 0.08);
+  --claude-shadow-card: var(--df-shadow-card);
+
+  /* ===== Transitions ===== */
+  --claude-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --claude-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --claude-dur-fast: 120ms;
+  --claude-dur: 180ms;
+  --claude-dur-slow: 240ms;
+
+  /* ===== Layout ===== */
+  --claude-sidebar-w: 260px;
+  --claude-content-max: 768px;
+}
+
+/* ============================================================================
+   Claude layout primitives
+   ============================================================================ */
+.claude-app {
+  font-family: var(--claude-font-sans);
+  background: var(--claude-bg-page);
+  color: var(--claude-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01", "cv01", "cv02";
+  letter-spacing: -0.005em;
+}
+
+/* ===== Sidebar ===== */
+.claude-sidebar {
+  background: var(--claude-bg-surface);
+  border-right: 1px solid var(--claude-border);
+  font-family: var(--claude-font-sans);
+}
+.claude-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--claude-radius-sm);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--claude-text-secondary);
+  cursor: pointer;
+  transition: background var(--claude-dur-fast) var(--claude-ease),
+              color var(--claude-dur-fast) var(--claude-ease);
+  text-align: left;
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+}
+.claude-sidebar-item:hover {
+  background: var(--claude-bg-hover);
+  color: var(--claude-text-primary);
+}
+.claude-sidebar-item.is-active {
+  background: var(--claude-bg-active);
+  color: var(--claude-text-primary);
+}
+.claude-sidebar-item svg {
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.claude-section-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--claude-text-tertiary);
+  padding: 0 10px;
+  margin-bottom: 4px;
+  letter-spacing: 0;
+}
+
+/* ===== Composer (the big white input card) ===== */
+.claude-composer {
+  background: var(--claude-bg-surface-2);
+  border: 1px solid var(--claude-border);
+  border-radius: var(--claude-radius-2xl);
+  box-shadow: var(--claude-shadow-md);
+  transition: border-color var(--claude-dur) var(--claude-ease),
+              box-shadow var(--claude-dur) var(--claude-ease);
+}
+.claude-composer:focus-within {
+  border-color: var(--claude-border-strong);
+  box-shadow: var(--claude-shadow-md), 0 0 0 3px var(--claude-clay-soft);
+}
+
+/* ===== Buttons ===== */
+.claude-btn-primary {
+  background: var(--claude-clay);
+  color: #fff;
+  border-radius: var(--claude-radius-sm);
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  transition: background var(--claude-dur-fast) var(--claude-ease),
+              transform var(--claude-dur-fast) var(--claude-ease);
+}
+.claude-btn-primary:hover { background: var(--claude-clay-hover); }
+.claude-btn-primary:active { background: var(--claude-clay-pressed); transform: translateY(0.5px); }
+.claude-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.claude-btn-ghost {
+  background: transparent;
+  color: var(--claude-text-primary);
+  border: 1px solid var(--claude-border);
+  border-radius: var(--claude-radius-sm);
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--claude-dur-fast) var(--claude-ease),
+              border-color var(--claude-dur-fast) var(--claude-ease);
+}
+.claude-btn-ghost:hover {
+  background: var(--claude-bg-hover);
+  border-color: var(--claude-border-strong);
+}
+
+.claude-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--claude-radius-sm);
+  color: var(--claude-text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background var(--claude-dur-fast) var(--claude-ease),
+              color var(--claude-dur-fast) var(--claude-ease);
+}
+.claude-btn-icon:hover {
+  background: var(--claude-bg-hover);
+  color: var(--claude-text-primary);
+}
+
+/* ===== Pill button (model selector / upgrade badge) ===== */
+.claude-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--claude-radius-full);
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--claude-border);
+  background: transparent;
+  color: var(--claude-text-primary);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background var(--claude-dur-fast) var(--claude-ease),
+              border-color var(--claude-dur-fast) var(--claude-ease);
+}
+.claude-pill:hover {
+  background: var(--claude-bg-hover);
+  border-color: var(--claude-border-strong);
+}
+
+.claude-pill-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--claude-radius-full);
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid #c97757;
+  background: transparent;
+  color: var(--claude-clay);
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.claude-pill-outline:hover {
+  background: var(--claude-clay-10);
+}
+
+/* ===== Card ===== */
+.claude-card {
+  background: var(--claude-bg-surface-2);
+  border: 1px solid var(--claude-border);
+  border-radius: var(--claude-radius-lg);
+  box-shadow: var(--claude-shadow-sm);
+}
+
+/* ===== Input field ===== */
+.claude-input {
+  width: 100%;
+  background: var(--claude-bg-surface-2);
+  border: 1px solid var(--claude-border);
+  border-radius: var(--claude-radius-sm);
+  padding: 10px 14px;
+  font-size: 15px;
+  color: var(--claude-text-primary);
+  font-family: inherit;
+  transition: border-color var(--claude-dur-fast) var(--claude-ease),
+              box-shadow var(--claude-dur-fast) var(--claude-ease);
+  outline: none;
+}
+.claude-input::placeholder { color: var(--claude-text-tertiary); }
+.claude-input:focus {
+  border-color: var(--claude-clay);
+  box-shadow: 0 0 0 3px var(--claude-clay-10);
+}
+
+/* ===== Message bubbles ===== */
+.claude-msg-user {
+  background: var(--claude-clay);
+  color: #fff;
+  border-radius: 20px 20px 4px 20px;
+  padding: 10px 16px;
+  font-size: 15px;
+  line-height: 1.55;
+  align-self: flex-end;
+  max-width: 75%;
+  word-wrap: break-word;
+}
+
+.claude-msg-assistant {
+  font-family: var(--claude-font-serif);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--claude-text-primary);
+  align-self: flex-start;
+  max-width: 75%;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* ===== Claude logo mark ===== */
+.claude-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--claude-clay);
+  color: #fff;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.claude-logo svg { width: 60%; height: 60%; }
+
+/* ===== Suggestion card (welcome state) ===== */
+.claude-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--claude-border);
+  background: var(--claude-bg-surface-2);
+  border-radius: var(--claude-radius-md);
+  font-size: 14px;
+  color: var(--claude-text-secondary);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color var(--claude-dur-fast) var(--claude-ease),
+              background var(--claude-dur-fast) var(--claude-ease),
+              color var(--claude-dur-fast) var(--claude-ease);
+  width: 100%;
+}
+.claude-suggestion:hover {
+  border-color: var(--claude-border-strong);
+  background: var(--claude-bg-hover);
+  color: var(--claude-text-primary);
+}
+
+/* ===== Custom scrollbar (Claude-style) ===== */
+.claude-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.claude-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.claude-scroll::-webkit-scrollbar-thumb {
+  background: var(--claude-border-strong);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.claude-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--claude-text-tertiary);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+/* ===== Animations ===== */
+@keyframes claude-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.claude-fade-in {
+  animation: claude-fade-in var(--claude-dur-slow) var(--claude-ease-out);
+}
+
+@keyframes claude-bounce-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+.claude-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--claude-text-tertiary);
+  animation: claude-bounce-dot 1.4s infinite ease-in-out both;
+}
+.claude-dot:nth-child(1) { animation-delay: -0.32s; }
+.claude-dot:nth-child(2) { animation-delay: -0.16s; }
+.claude-dot:nth-child(3) { animation-delay: 0s; }
+
+/* ===== Sidebar collapse animation ===== */
+.claude-sidebar-transition {
+  transition: width var(--claude-dur) var(--claude-ease),
+              transform var(--claude-dur) var(--claude-ease);
+}
+
+/* ===== Notification dot (the small blue dot on icons) ===== */
+.claude-dot-notif {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2563eb;
+  border: 2px solid var(--claude-bg-surface);
+}

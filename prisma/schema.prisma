@@ -1,0 +1,72 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String?
+  passwordHash  String
+  role          String   @default("user") // "admin" | "user"
+  plan          String   @default("free") // "free" | "max" | "max_lifetime"
+  planExpiresAt DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  redeems UsedRedeemCode[]
+}
+
+model Provider {
+  id         String   @id @default(cuid())
+  name       String                  // display name, e.g. "NVIDIA NIMS - Llama 3.1 405B"
+  type       String                  // "nvidia_nims" | "claude" | "openai_compat" | "other"
+  baseUrl    String                  // e.g. "https://integrate.api.nvidia.com/v1"
+  apiKey     String                  // stored API key (admin only)
+  modelName  String                  // model identifier sent to provider
+  isActive   Boolean  @default(true)
+  isDefault  Boolean  @default(false)
+  priority   Int      @default(100)  // lower = higher priority
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model RedeemCode {
+  code        String   @id           // e.g. "MAXCLAUDE"
+  planType    String                 // "max_lifetime" | "max"
+  durationDays Int?                  // null = lifetime; otherwise days of validity
+  maxUses     Int      @default(-1)  // -1 = unlimited
+  usedCount   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  redeems     UsedRedeemCode[]
+}
+
+model UsedRedeemCode {
+  id        String   @id @default(cuid())
+  code      String
+  userId    String
+  usedAt    DateTime @default(now())
+
+  codeRef   RedeemCode @relation(fields: [code], references: [code])
+  user      User       @relation(fields: [userId], references: [id])
+
+  @@unique([code, userId])
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  title     String
+  content   String?
+  published Boolean  @default(false)
+  authorId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
