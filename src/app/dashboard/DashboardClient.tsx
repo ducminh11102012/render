@@ -114,9 +114,6 @@ export function DashboardClient({
     { label: 'New chat', icon: <Icon.Plus />, href: '/chat' },
     { label: 'Chats', icon: <Icon.ChatBubble />, href: '/chat' },
     { label: 'Projects', icon: <Icon.FolderStack />, href: '/dashboard' },
-    { label: 'Artifacts', icon: <Icon.Box />, href: '/dashboard' },
-    { label: 'Code', icon: <Icon.Code />, href: '/dashboard' },
-    { label: 'Customize', icon: <Icon.Sliders />, href: '/dashboard' },
   ];
 
   return (
@@ -124,9 +121,11 @@ export function DashboardClient({
       {/* ============ Sidebar (Claude-style) ============ */}
       <aside className="claude-sidebar flex w-[260px] flex-col overflow-hidden">
         <div className="flex items-center justify-between px-4 pt-4 pb-2">
-          <a href="/chat" className="flex items-center gap-2">
-            <ClaudeLogo size={28} />
-            <span className="text-[15px] font-semibold tracking-tight text-[var(--claude-text-primary)]">
+          <a href="/chat" className="flex items-center">
+            <span 
+              className="text-[21px] font-normal tracking-tight text-[var(--claude-text-primary)]"
+              style={{ fontFamily: 'var(--claude-font-serif)' }}
+            >
               Claude
             </span>
           </a>

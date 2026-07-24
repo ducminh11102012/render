@@ -357,6 +357,63 @@ export function ChatClient({
 
   const defaultProvider = providers.find((p) => p.modelName === model) || providers[0];
 
+  function renderComposer() {
+    return (
+      <div className="mx-auto w-full max-w-3xl">
+        {err && (
+          <div className="mb-2 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700">
+            {err}
+          </div>
+        )}
+        <div className="claude-composer px-3 pt-2.5 pb-2 bg-[var(--claude-bg-surface-2)]">
+          <textarea
+            ref={taRef}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={onKey}
+            rows={1}
+            placeholder={messages.length === 0 ? 'How can I help you today?' : 'Reply to Claude…'}
+            className="w-full resize-none bg-transparent py-1.5 text-[15px] leading-[1.55] text-[var(--claude-text-primary)] outline-none placeholder:text-[var(--claude-text-tertiary)]"
+            style={{ maxHeight: '200px' }}
+          />
+          <div className="flex items-center justify-between pt-1.5">
+            <button className="claude-btn-icon" title="Add attachment">
+              <Icon.Plus size={18} />
+            </button>
+            <div className="flex items-center gap-1.5">
+              {defaultProvider && (
+                <ModelPill
+                  providers={providers}
+                  value={model}
+                  onChange={setModel}
+                />
+              )}
+              {input.trim() === '' ? (
+                <>
+                  <button className="claude-btn-icon" title="Voice input">
+                    <Icon.Mic size={18} />
+                  </button>
+                  <button className="claude-btn-icon" title="Audio mode">
+                    <Icon.AudioLines size={18} />
+                  </button>
+                </>
+              ) : (
+                <button
+                  onClick={send}
+                  disabled={sending}
+                  className="ml-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--claude-text-primary)] text-white transition hover:bg-black disabled:opacity-40 disabled:cursor-not-allowed"
+                  title="Send"
+                >
+                  {sending ? <Icon.Square /> : <Icon.ArrowUp />}
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="claude-app flex h-screen w-full overflow-hidden">
       {/* ============ Sidebar ============ */}
@@ -367,9 +424,11 @@ export function ChatClient({
       >
         {/* Sidebar header */}
         <div className="flex items-center justify-between px-4 pt-4 pb-2">
-          <div className="flex items-center gap-2">
-            <ClaudeLogo size={28} />
-            <span className="text-[15px] font-semibold tracking-tight text-[var(--claude-text-primary)]">
+          <div className="flex items-center">
+            <span 
+              className="text-[21px] font-normal tracking-tight text-[var(--claude-text-primary)]"
+              style={{ fontFamily: 'var(--claude-font-serif)' }}
+            >
               Claude
             </span>
           </div>
@@ -523,6 +582,7 @@ export function ChatClient({
                 setInput(text);
                 setTimeout(() => taRef.current?.focus(), 0);
               }}
+              composerNode={renderComposer()}
             />
           ) : (
             <div className="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-8">
@@ -547,58 +607,20 @@ export function ChatClient({
         </div>
 
         {/* Composer — sits at bottom, full width up to max-w-3xl */}
-        <div className="shrink-0 px-4 pb-4">
-          <div className="mx-auto max-w-3xl">
-            {err && (
-              <div className="mb-2 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700">
-                {err}
-              </div>
-            )}
-            <div className="claude-composer px-3 pt-2.5 pb-2">
-              <textarea
-                ref={taRef}
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={onKey}
-                rows={1}
-                placeholder={messages.length === 0 ? 'How can I help you today?' : 'Reply to Claude…'}
-                className="w-full resize-none bg-transparent py-1.5 text-[15px] leading-[1.55] text-[var(--claude-text-primary)] outline-none placeholder:text-[var(--claude-text-tertiary)]"
-                style={{ maxHeight: '200px' }}
-              />
-              <div className="flex items-center justify-between pt-1.5">
-                <button className="claude-btn-icon" title="Add attachment">
-                  <Icon.Plus size={18} />
-                </button>
-                <div className="flex items-center gap-1.5">
-                  {defaultProvider && (
-                    <ModelPill
-                      providers={providers}
-                      value={model}
-                      onChange={setModel}
-                    />
-                  )}
-                  <button className="claude-btn-icon" title="Voice input">
-                    <Icon.Mic size={18} />
-                  </button>
-                  <button className="claude-btn-icon" title="Audio mode">
-                    <Icon.AudioLines size={18} />
-                  </button>
-                  <button
-                    onClick={send}
-                    disabled={sending || !input.trim()}
-                    className="ml-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--claude-text-primary)] text-white transition hover:bg-black disabled:opacity-40 disabled:cursor-not-allowed"
-                    title="Send"
-                  >
-                    {sending ? <Icon.Square /> : <Icon.ArrowUp />}
-                  </button>
-                </div>
-              </div>
-            </div>
+        {messages.length === 0 ? (
+          <div className="shrink-0 pb-4 text-center">
+            <p className="text-[11px] text-[var(--claude-text-tertiary)]">
+              Claude can make mistakes. Please verify important information.
+            </p>
+          </div>
+        ) : (
+          <div className="shrink-0 px-4 pb-4">
+            {renderComposer()}
             <p className="mt-2 text-center text-[11px] text-[var(--claude-text-tertiary)]">
               Claude can make mistakes. Please verify important information.
             </p>
           </div>
-        </div>
+        )}
       </main>
     </div>
   );
@@ -679,11 +701,13 @@ function WelcomeState({
   providers,
   modelName,
   onPick,
+  composerNode,
 }: {
   greeting: string;
   providers: Provider[];
   modelName: string;
   onPick: (text: string) => void;
+  composerNode?: React.ReactNode;
 }) {
   const suggestions = [
     'Write a thank-you note to my colleague',
@@ -693,30 +717,34 @@ function WelcomeState({
   ];
   return (
     <div className="flex min-h-full flex-col items-center justify-center px-4 py-10">
-      {/* Greeting: bare clay asterisk + serif text — matches Claude welcome screen */}
-      <div className="mb-10 flex flex-col items-center text-center">
-        <div className="mb-5">
-          <ClaudeLogo size={56} container={false} />
-        </div>
+      {/* Greeting: inline bare clay asterisk + serif text — matches Claude welcome screen exactly */}
+      <div className="mb-8 flex flex-row items-center justify-center gap-3.5 text-center">
+        <ClaudeLogo size={44} container={false} />
         <h1
-          className="text-[36px] font-normal tracking-tight text-[var(--claude-text-primary)]"
+          className="text-[38px] font-normal tracking-tight text-[var(--claude-text-primary)]"
           style={{ fontFamily: 'var(--claude-font-serif)' }}
         >
           {greeting}.
         </h1>
-        {providers.length === 0 && (
-          <p className="mt-3 text-[14px] text-[var(--claude-text-secondary)]">
-            No AI provider is configured yet.{' '}
-            <a href="/admin" className="text-[var(--claude-clay)] underline">
-              Configure one in the admin portal
-            </a>
-            .
-          </p>
-        )}
       </div>
+      {providers.length === 0 && (
+        <p className="mb-6 text-[14px] text-[var(--claude-text-secondary)]">
+          No AI provider is configured yet.{' '}
+          <a href="/admin" className="text-[var(--claude-clay)] underline">
+            Configure one in the admin portal
+          </a>
+          .
+        </p>
+      )}
 
-      {/* Suggestions — real Claude welcome shows 4 cards below the greeting,
-          with NO inline composer (the bottom-pinned composer is the only input) */}
+      {/* Center Composer Card */}
+      {composerNode && (
+        <div className="mb-8 w-full max-w-3xl">
+          {composerNode}
+        </div>
+      )}
+
+      {/* Suggestions — real Claude welcome shows 4 cards below the greeting */}
       <div className="grid w-full max-w-2xl grid-cols-1 gap-2 sm:grid-cols-2">
         {suggestions.map((s) => (
           <button

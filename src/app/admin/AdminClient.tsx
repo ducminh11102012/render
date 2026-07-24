@@ -207,9 +207,11 @@ export function AdminClient({
       {/* ============ Sidebar (Claude-style) ============ */}
       <aside className="claude-sidebar flex w-[260px] flex-col overflow-hidden">
         <div className="flex items-center justify-between px-4 pt-4 pb-2">
-          <a href="/admin" className="flex items-center gap-2">
-            <ClaudeLogo size={28} />
-            <span className="text-[15px] font-semibold tracking-tight text-[var(--claude-text-primary)]">
+          <a href="/admin" className="flex items-center">
+            <span 
+              className="text-[21px] font-normal tracking-tight text-[var(--claude-text-primary)]"
+              style={{ fontFamily: 'var(--claude-font-serif)' }}
+            >
               Claude
             </span>
           </a>

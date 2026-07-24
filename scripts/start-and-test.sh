@@ -1,14 +1,14 @@
 #!/bin/bash
 # Start dev server in fully detached mode and verify pages load.
 set -e
-cd /home/z/my-project
+cd /app
 
 # Kill any previous server
 pkill -f "next dev" 2>/dev/null || true
 sleep 1
 
 # Start with full detachment
-setsid bash -c './node_modules/.bin/next dev -p 3000 > /tmp/claude-dev.log 2>&1' < /dev/null &
+setsid bash -c './node_modules/.bin/next dev -p 3000 -H 0.0.0.0 > /tmp/claude-dev.log 2>&1' < /dev/null &
 SERVER_PID=$!
 disown $SERVER_PID 2>/dev/null || true
 
