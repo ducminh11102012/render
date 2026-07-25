@@ -1,6 +1,6 @@
 # 🚀 Hướng Dẫn Deploy Lên Render.com — MaxClaude UI Clone
 
-Deploy dự án MaxClaude UI Clone lên **Render** là một lựa chọn tuyệt vời vì Render hỗ trợ **Persistent Disk (Ổ đĩa lưu trữ vĩnh viễn)**. Điều này giúp bạn tiếp tục sử dụng database **SQLite** một cách an toàn và không lo bị mất dữ liệu (tin nhắn, tài khoản user) khi server khởi động lại hoặc deploy phiên bản mới!
+Deploy dự án MaxClaude UI Clone lên **Render** là một lựa chọn tuyệt vời vì Render hỗ trợ **Persistent Disk (Ổ đĩa lưu trữ vĩnh viễn)**. Điều này giúp bạn tiếp tục sử dụng database **SQLite** một cách an sau và không lo bị mất dữ liệu (tin nhắn, tài khoản user) khi server khởi động lại hoặc deploy phiên bản mới!
 
 Chúng tôi đã chuẩn bị sẵn file cấu hình tự động **`render.yaml` (Blueprint)** để bạn deploy chỉ trong vài giây.
 
@@ -25,7 +25,7 @@ Chúng tôi đã chuẩn bị sẵn file cấu hình tự động **`render.yaml
 4. Đặt tên cho Blueprint Instance của bạn (ví dụ: `maxclaude-portal`).
 5. Render sẽ tự động đọc file `render.yaml` và thiết lập:
    * **Dịch vụ**: Web Service chạy Node.js.
-   * **Cơ chế Build**: Tự động chạy `npx prisma generate` để khởi tạo Prisma Client, sau đó build Next.js.
+   * **Cơ chế Build**: Tự động chạy `./node_modules/.bin/prisma generate` để khởi tạo Prisma Client, sau đó build Next.js.
    * **Persistent Disk**: Tạo ổ đĩa ảo dung lượng 1GB gắn vào `/data`.
    * **Biến môi trường**:
      * `DATABASE_URL` tự động trỏ đến `file:/data/dev.db` (trên ổ đĩa vĩnh viễn).
@@ -39,7 +39,7 @@ Chúng tôi đã chuẩn bị sẵn file cấu hình tự động **`render.yaml
 Nếu bạn muốn tạo thủ công một dịch vụ **Web Service** trên Render thay vì dùng Blueprint, hãy cấu hình theo các thông số sau:
 
 1. **Environment**: `Node`
-2. **Build Command**: `npx prisma generate && npm run build`
+2. **Build Command**: `./node_modules/.bin/prisma generate && npm run build`
 3. **Start Command**: `node .next/standalone/server.js`
 4. **Environment Variables**:
    * `DATABASE_URL` = `file:/data/dev.db`

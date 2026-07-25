@@ -3,7 +3,7 @@ services:
     name: maxclaude-ui-clone
     env: node
     plan: free
-    buildCommand: "npx prisma generate && npm run build"
+    buildCommand: "./node_modules/.bin/prisma generate && npm run build"
     startCommand: "node .next/standalone/server.js"
     envVars:
       - key: DATABASE_URL
