@@ -25,7 +25,7 @@ Chúng tôi đã chuẩn bị sẵn file cấu hình tự động **`render.yaml
 4. Đặt tên cho Blueprint Instance của bạn (ví dụ: `maxclaude-portal`).
 5. Render sẽ tự động đọc file `render.yaml` và thiết lập:
    * **Dịch vụ**: Web Service chạy Node.js.
-   * **Cơ chế Build**: Tự động chạy `prisma generate` để khởi tạo Prisma Client, sau đó build Next.js.
+   * **Cơ chế Build**: Tự động chạy `npx prisma generate` để khởi tạo Prisma Client, sau đó build Next.js.
    * **Persistent Disk**: Tạo ổ đĩa ảo dung lượng 1GB gắn vào `/data`.
    * **Biến môi trường**:
      * `DATABASE_URL` tự động trỏ đến `file:/data/dev.db` (trên ổ đĩa vĩnh viễn).
@@ -39,7 +39,7 @@ Chúng tôi đã chuẩn bị sẵn file cấu hình tự động **`render.yaml
 Nếu bạn muốn tạo thủ công một dịch vụ **Web Service** trên Render thay vì dùng Blueprint, hãy cấu hình theo các thông số sau:
 
 1. **Environment**: `Node`
-2. **Build Command**: `prisma generate && npm run build`
+2. **Build Command**: `npx prisma generate && npm run build`
 3. **Start Command**: `node .next/standalone/server.js`
 4. **Environment Variables**:
    * `DATABASE_URL` = `file:/data/dev.db`
@@ -55,4 +55,4 @@ Nếu bạn muốn tạo thủ công một dịch vụ **Web Service** trên Ren
 Nếu dự án của bạn phát triển lớn mạnh và cần phục vụ hàng ngàn người dùng cùng lúc, bạn có thể dễ dàng chuyển đổi sang PostgreSQL trực tuyến (ví dụ: Neon, Supabase, hoặc Render PostgreSQL):
 1. Đổi `provider = "postgresql"` trong `prisma/schema.prisma`.
 2. Thay đổi biến môi trường `DATABASE_URL` trên Render thành đường dẫn PostgreSQL của bạn (ví dụ: `postgres://...`).
-3. Render sẽ tự động chuyển đổi và kết nối mượt mà!
+3. Render sẽ tự động chuyển đổi và kết nối mượt mượt!
