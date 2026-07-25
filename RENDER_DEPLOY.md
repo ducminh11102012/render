@@ -9,6 +9,7 @@ Chúng tôi đã chuẩn bị sẵn file cấu hình tự động **`render.yaml
 ## 💎 1. Điểm nổi bật khi deploy lên Render bằng Blueprint
 * **Lưu trữ dữ liệu SQLite vĩnh viễn**: Nhờ cơ chế liên kết ổ cứng persistent disk gắn vào `/data`, file database `dev.db` sẽ được bảo toàn 100%.
 * **Tự sinh Session Secret bảo mật**: Render sẽ tự động sinh mã ngẫu nhiên cho biến môi trường `SESSION_SECRET`.
+* **Tự động khởi tạo database khi khởi động**: Lệnh chạy khởi động `npx prisma db push --accept-data-loss` sẽ tự động tạo bảng cấu trúc SQLite trên ổ đĩa vĩnh viễn trước khi khởi động máy chủ Next.js.
 * **Khởi chạy chuẩn Node.js Standalone**: Tận dụng tính năng standalone của Next.js để giảm thiểu RAM tiêu thụ, tối ưu tốc độ phản hồi trên Render.
 
 ---
@@ -26,6 +27,7 @@ Chúng tôi đã chuẩn bị sẵn file cấu hình tự động **`render.yaml
 5. Render sẽ tự động đọc file `render.yaml` và thiết lập:
    * **Dịch vụ**: Web Service chạy Node.js.
    * **Cơ chế Build**: Tự động chạy `npm install --legacy-peer-deps && npx prisma generate && npm run build` để khởi tạo Prisma Client, sau đó build Next.js.
+   * **Lệnh Khởi Động**: `npx prisma db push --accept-data-loss && node .next/standalone/server.js` để tự động tạo cấu trúc SQLite trên đĩa và chạy server.
    * **Persistent Disk**: Tạo ổ đĩa ảo dung lượng 1GB gắn vào `/data`.
    * **Biến môi trường**:
      * `DATABASE_URL` tự động trỏ đến `file:/data/dev.db` (trên ổ đĩa vĩnh viễn).
@@ -40,7 +42,7 @@ Nếu bạn muốn tạo thủ công một dịch vụ **Web Service** trên Ren
 
 1. **Environment**: `Node`
 2. **Build Command**: `npm install --legacy-peer-deps && npx prisma generate && npm run build`
-3. **Start Command**: `node .next/standalone/server.js`
+3. **Start Command**: `npx prisma db push --accept-data-loss && node .next/standalone/server.js`
 4. **Environment Variables**:
    * `DATABASE_URL` = `file:/data/dev.db`
    * `SESSION_SECRET` = (Nhập một chuỗi ký tự bí mật bất kỳ)
