@@ -32,10 +32,15 @@ export function SignInForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
-      <div className="space-y-1.5">
-        <label htmlFor="email" className="block text-[13px] font-medium text-[var(--claude-text-primary)]">
-          Email
+    <form onSubmit={onSubmit} className="space-y-6">
+      {/* Email Address Section */}
+      <div className="space-y-2">
+        <label
+          htmlFor="email"
+          className="block text-[13px] font-medium text-[var(--claude-text-secondary)] tracking-tight"
+          style={{ fontFamily: 'var(--claude-font-sans)' }}
+        >
+          Email address
         </label>
         <input
           id="email"
@@ -44,20 +49,27 @@ export function SignInForm() {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@example.com"
-          className="claude-input"
+          placeholder="Enter your email address..."
+          className="w-full bg-[var(--claude-bg-surface-2)] border border-[var(--claude-border)] rounded-[var(--claude-radius-md)] px-4 py-3 text-[15px] text-[var(--claude-text-primary)] outline-none placeholder-[var(--claude-text-tertiary)] transition-all duration-[var(--claude-dur-fast)] focus:border-[var(--claude-clay)] focus:ring-4 focus:ring-[var(--claude-clay-soft)]"
+          style={{ fontFamily: 'var(--claude-font-sans)' }}
         />
       </div>
 
-      <div className="space-y-1.5">
+      {/* Password Section */}
+      <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <label htmlFor="password" className="block text-[13px] font-medium text-[var(--claude-text-primary)]">
+          <label
+            htmlFor="password"
+            className="block text-[13px] font-medium text-[var(--claude-text-secondary)] tracking-tight"
+            style={{ fontFamily: 'var(--claude-font-sans)' }}
+          >
             Password
           </label>
           <button
             type="button"
             onClick={() => setShowPass((v) => !v)}
-            className="text-[12px] font-medium text-[var(--claude-text-secondary)] hover:text-[var(--claude-text-primary)] transition-colors"
+            className="text-[12px] font-medium text-[var(--claude-text-secondary)] hover:text-[var(--claude-text-primary)] transition-colors focus:outline-none"
+            style={{ fontFamily: 'var(--claude-font-sans)' }}
           >
             {showPass ? 'Hide' : 'Show'}
           </button>
@@ -69,28 +81,35 @@ export function SignInForm() {
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="••••••••"
-          className="claude-input"
+          placeholder="Enter your password..."
+          className="w-full bg-[var(--claude-bg-surface-2)] border border-[var(--claude-border)] rounded-[var(--claude-radius-md)] px-4 py-3 text-[15px] text-[var(--claude-text-primary)] outline-none placeholder-[var(--claude-text-tertiary)] transition-all duration-[var(--claude-dur-fast)] focus:border-[var(--claude-clay)] focus:ring-4 focus:ring-[var(--claude-clay-soft)]"
+          style={{ fontFamily: 'var(--claude-font-sans)' }}
         />
       </div>
 
+      {/* Error messages if any */}
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700">
+        <div className="rounded-[var(--claude-radius-md)] border border-red-200 bg-red-50/50 px-4 py-3 text-[13px] text-red-700 leading-normal font-sans">
           {error}
         </div>
       )}
 
+      {/* Submit Button */}
       <button
         type="submit"
         disabled={submitting}
-        className="claude-btn-primary w-full py-2.5 text-[15px]"
+        className="w-full bg-[var(--claude-clay)] hover:bg-[var(--claude-clay-hover)] active:bg-[var(--claude-clay-pressed)] text-white font-medium rounded-[var(--claude-radius-md)] py-3 text-[15px] cursor-pointer transition-colors duration-[var(--claude-dur-fast)] disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-4 focus:ring-[var(--claude-clay-soft)]"
+        style={{ fontFamily: 'var(--claude-font-sans)' }}
       >
         {submitting ? 'Signing in…' : 'Continue'}
       </button>
 
-      <p className="text-center text-[12px] text-[var(--claude-text-tertiary)]">
-        Use the email and password set up by your administrator.
-      </p>
+      {/* Admin setups / Info section */}
+      <div className="pt-2 border-t border-[var(--claude-border)]">
+        <p className="text-center text-[12px] text-[var(--claude-text-tertiary)] leading-relaxed">
+          Use the credentials set up by your system administrator.
+        </p>
+      </div>
     </form>
   );
 }
