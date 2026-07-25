@@ -25,7 +25,7 @@ Chúng tôi đã chuẩn bị sẵn file cấu hình tự động **`render.yaml
 4. Đặt tên cho Blueprint Instance của bạn (ví dụ: `maxclaude-portal`).
 5. Render sẽ tự động đọc file `render.yaml` và thiết lập:
    * **Dịch vụ**: Web Service chạy Node.js.
-   * **Cơ chế Build**: Tự động chạy `npm install && npx prisma generate && npm run build` để khởi tạo Prisma Client, sau đó build Next.js.
+   * **Cơ chế Build**: Tự động chạy `npm install --legacy-peer-deps && npx prisma generate && npm run build` để khởi tạo Prisma Client, sau đó build Next.js.
    * **Persistent Disk**: Tạo ổ đĩa ảo dung lượng 1GB gắn vào `/data`.
    * **Biến môi trường**:
      * `DATABASE_URL` tự động trỏ đến `file:/data/dev.db` (trên ổ đĩa vĩnh viễn).
@@ -39,7 +39,7 @@ Chúng tôi đã chuẩn bị sẵn file cấu hình tự động **`render.yaml
 Nếu bạn muốn tạo thủ công một dịch vụ **Web Service** trên Render thay vì dùng Blueprint, hãy cấu hình theo các thông số sau:
 
 1. **Environment**: `Node`
-2. **Build Command**: `npm install && npx prisma generate && npm run build`
+2. **Build Command**: `npm install --legacy-peer-deps && npx prisma generate && npm run build`
 3. **Start Command**: `node .next/standalone/server.js`
 4. **Environment Variables**:
    * `DATABASE_URL` = `file:/data/dev.db`
